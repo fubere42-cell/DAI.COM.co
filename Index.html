@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terminal D.A.I.</title>
+<style>
+  body {
+    background-color: #050505;
+    color: #00ffc6;
+    font-family: monospace;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+  }
+
+  .menu, .submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 400px;
+  }
+
+  button {
+    background: transparent;
+    border: 1px solid #00ffc6;
+    color: #00ffc6;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  button:hover {
+    background: #00ffc6;
+    color: #000;
+  }
+
+  #content {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #00ffc6;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.02);
+    min-height: 200px;
+  }
+
+  .back-btn {
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+  <h1>TERMINAL D.A.I.</h1>
+  <div class="menu">
+    <button id="megaFaunaBtn">[ MEGA-FAUNA ]</button>
+    <button id="theoBtn">[ THEO-BIOLOGY ]</button>
+  </div>
+  <div id="content">
+    <p>Bienvenido al sistema de archivos D.A.I. Selecciona una categoría.</p>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("✅ Terminal D.A.I. listo");
+
+  const megaFaunaBtn = document.getElementById("megaFaunaBtn");
+  const theoBtn = document.getElementById("theoBtn");
+  const content = document.getElementById("content");
+
+  if (!megaFaunaBtn || !theoBtn || !content) return;
+
+  // --- MENU MEGA-FAUNA ---
+  megaFaunaBtn.addEventListener("click", () => {
+    content.innerHTML = `
+      <h2>Archivos de Mega-Fauna</h2>
+      <div class="submenu">
+        <button id="G001">Mega-Fauna G001</button>
+        <button id="R001">Mega-Fauna R001</button>
+        <button id="M001">Mega-Fauna M001</button>
+        <button id="G002">Mega-Fauna G002 [RESTRINGIDO]</button>
+      </div>
+    `;
+
+    // G001 - Godzilla
+    document.getElementById("G001").addEventListener("click", () => {
+      content.innerHTML = `
+        <h3>MEGA-FAUNA G001</h3>
+        <p>Titán terrestre de origen prehistórico. Representa el equilibrio de la naturaleza y la respuesta del planeta ante la destrucción ambiental.</p>
+        <p>Altura estimada: 120 metros.</p>
+        <button id="backBtn" class="back-btn">⬅ Volver</button>
+      `;
+      volverMenu();
+    });
+
+    // R001 - Rodan
+    document.getElementById("R001").addEventListener("click", () => {
+      content.innerHTML = `
+        <h3>MEGA-FAUNA R001</h3>
+        <p>Criatura voladora nacida del magma. Sus alas generan ondas sónicas capaces de pulverizar acero a varios kilómetros.</p>
+        <button id="backBtn" class="back-btn">⬅ Volver</button>
+      `;
+      volverMenu();
+    });
+
+    // M001 - Mothra
+    document.getElementById("M001").addEventListener("click", () => {
+      content.innerHTML = `
+        <h3>MEGA-FAUNA M001</h3>
+        <p>Entidad bioluminiscente asociada con la regeneración. Adorada por antiguas civilizaciones como símbolo de renacimiento.</p>
+        <button id="backBtn" class="back-btn">⬅ Volver</button>
+      `;
+      volverMenu();
+    });
+
+    // G002 - Space (restringido)
+    document.getElementById("G002").addEventListener("click", () => {
+      const code = prompt("Introduce el código de acceso:");
+      if (code === "1998") {
+        content.innerHTML = `
+          <h3>MEGA-FAUNA G002</h3>
+          <p>Entidad cósmica de radiación cristalina. Su origen es desconocido, posiblemente extragaláctico.</p>
+          <p>Capaz de provocar explosiones equivalentes a la bomba del Zar con un solo gesto.</p>
+          <button id="backBtn" class="back-btn">⬅ Volver</button>
+        `;
+        volverMenu();
+      } else {
+        alert("Código incorrecto. Acceso denegado.");
+      }
+    });
+  });
+
+  // --- MENU THEO-BIOLOGY ---
+  theoBtn.addEventListener("click", () => {
+    content.innerHTML = `
+      <h2>Archivos Theo-Biology</h2>
+      <p>Documentos internos sobre fisiología angelical, comportamiento y adaptaciones evolutivas.</p>
+      <p>El acceso completo requiere autorización de nivel 4.</p>
+    `;
+  });
+
+  // --- FUNCIÓN DE VOLVER ---
+  function volverMenu() {
+    const backBtn = document.getElementById("backBtn");
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        megaFaunaBtn.click();
+      });
+    }
+  }
+});
+</script>
+</body>
+</html>
